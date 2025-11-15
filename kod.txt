@@ -1,0 +1,62 @@
+
+SELECT store_id,product_id quantity 
+FROM stok
+WHERE (quantity BETWEEN 20 AND 25);
+
+
+SELECT        *
+FROM            Customers
+WHERE        (CustomerName LIKE 'a%')
+
+
+SELECT        first_name
+FROM            calısanlar
+UNION
+SELECT        product_name
+FROM            urunler
+
+SELECT *
+FROM stok INNER JOIN
+magazalar ON
+magazalar.store_id= stok.store_id
+
+SELECT store_id,product_id 
+FROM stok
+WHERE ( quantity BETWEEN 20 AND 25)
+
+SELECT AVG(quantity)
+FROM stok
+
+SELECT store_id,product_id,quantity
+FROM stok
+WHERE (quantity >14)
+
+SELECT store_id
+FROM stok
+UNION 
+SELECT order_id
+FROM siparisler
+
+SELECT        product_id, product_name, brand_id, category_id, model_year, list_price
+FROM            urunler
+WHERE        (model_year BETWEEN 2016 AND 2018) AND (list_price <
+                             (SELECT        AVG(list_price)  AS eslem_ceren_pehlivan
+                               FROM            urunler AS urunler_1))
+
+SELECT        store_id, product_id, quantity
+FROM            stok
+WHERE        (quantity >
+                             (SELECT        AVG(quantity) AS Expr1
+                               FROM            stok AS stok_1))
+
+SELECT       *
+FROM            siparis_detay
+ INNER JOIN
+ siparisler
+ ON siparis_detay.order_id = siparisler.order_id
+
+
+SELECT porduct_id,product_name ,brand_İd,category_İd, model_year,list_price
+FROM urunler
+WHERE (model_year BETWEEN 2016 AND 2018) AND (list_price<1000)
+
